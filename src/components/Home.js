@@ -62,9 +62,9 @@ export default function Home({ navigateTo, userPhoto, onPhotoUpload }) {
       })(performance.now());
     };
     const t = setTimeout(() => {
-      anim(setCgpa, 3.94, true);
+      anim(setCgpa, 3.93, true);
       anim(setCf, 200, false);
-      anim(setCredits, 110, false);
+      anim(setCredits, 139, false);
     }, 400);
     return () => clearTimeout(t);
   }, [vis]);
@@ -146,7 +146,7 @@ export default function Home({ navigateTo, userPhoto, onPhotoUpload }) {
                 </div>
                 <input ref={fileRef} type="file" accept="image/*" className="file-inp" onChange={e => e.target.files[0] && onPhotoUpload(e.target.files[0])} />
               </div>
-              <div className="hfloat hf-t"><div className="fv">🏆 3.94</div><div className="fl">CGPA</div></div>
+              <div className="hfloat hf-t"><div className="fv">🏆 3.93</div><div className="fl">CGPA</div></div>
               <div className="hfloat hf-b"><div className="fv">⚡ 200+</div><div className="fl">Problems</div></div>
             </div>
           </div>

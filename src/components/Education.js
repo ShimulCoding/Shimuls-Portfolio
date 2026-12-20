@@ -3,7 +3,7 @@ import './Education.css';
 import useIntersectionObserver from '../hooks/useIntersectionObserver';
 
 const data = [
-  { year: '2023 — PRESENT', icon: '🎓', degree: 'Bachelor of Science in Computer Science & Engineering', inst: 'Metropolitan University, Sylhet, Bangladesh', chips: [{ t: '📊 CGPA: 3.94 / 4.00', c: 'gpa' }, { t: '🏆 VC Scholarship 2025', c: 'award' }, { t: '📚 110 Credits Completed', c: 'info' }], prog: { l: 'Degree Progress', v: 73 } },
+  { year: '2023 — PRESENT', icon: '🎓', degree: 'Bachelor of Science in Computer Science & Engineering', inst: 'Metropolitan University, Sylhet, Bangladesh', chips: [{ t: '📊 CGPA: 3.93 / 4.00', c: 'gpa' }, { t: '🏆 VC Scholarship 2025', c: 'award' }, { t: '📚 110 Credits Completed', c: 'info' }], prog: { l: 'Degree Progress', v: 73 } },
   { year: '2019 — 2021', icon: '📜', degree: 'Higher Secondary Certificate (HSC)', inst: 'Shahid Syed Nazrul Islam College, Mymensingh', chips: [{ t: '📊 GPA: 5.00', c: 'gpa' }, { t: '🔬 Science Group', c: 'info' }, { t: '📝 1159 / 1300', c: 'rank' }], prog: { l: 'Score Rate', v: 89 } },
   { year: '2018', icon: '📖', degree: 'Secondary School Certificate (SSC)', inst: 'Atharabari M.C. High School, Mymensingh', chips: [{ t: '📊 GPA: 5.00', c: 'gpa' }, { t: '🔬 Science Group', c: 'info' }, { t: '📝 1146 / 1300', c: 'rank' }], prog: { l: 'Score Rate', v: 88 } },
   { year: '2016', icon: '🌟', degree: 'Junior School Certificate (JSC) — Dhaka Board', inst: 'Atharabari M.C. High School, Mymensingh', chips: [{ t: '📊 GPA: 5.00', c: 'gpa' }, { t: '🏅 Talentpool Scholarship', c: 'award' }, { t: '🥇 6th in Ishwarganj Upazilla', c: 'rank' }] },
@@ -38,8 +38,8 @@ export default function Education() {
           </React.Fragment>
         ))}
         <div className="edu-summary">
-          <div className={'edu-stat rvb d3 ' + on}><span className="edu-stat-icon">🎯</span><div className="edu-stat-val">3.94</div><div className="edu-stat-lbl">Current CGPA</div></div>
-          <div className={'edu-stat rvb d4 ' + on}><span className="edu-stat-icon">📚</span><div className="edu-stat-val">110</div><div className="edu-stat-lbl">Credits Done</div></div>
+          <div className={'edu-stat rvb d3 ' + on}><span className="edu-stat-icon">🎯</span><div className="edu-stat-val">3.93</div><div className="edu-stat-lbl">Current CGPA</div></div>
+          <div className={'edu-stat rvb d4 ' + on}><span className="edu-stat-icon">📚</span><div className="edu-stat-val">139</div><div className="edu-stat-lbl">Credits Done</div></div>
           <div className={'edu-stat rvb d5 ' + on}><span className="edu-stat-icon">🏆</span><div className="edu-stat-val">4×</div><div className="edu-stat-lbl">GPA 5.00</div></div>
           <div className={'edu-stat rvb d6 ' + on}><span className="edu-stat-icon">🥇</span><div className="edu-stat-val">2</div><div className="edu-stat-lbl">Scholarships</div></div>
         </div>
