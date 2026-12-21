@@ -16,7 +16,6 @@ import useScrollProgress from './hooks/useScrollProgress';
 export default function App() {
   const progress = useScrollProgress();
   const [tr, setTr] = useState({ active: false, label: '', color: '#7c3aed', anim: 'blades' });
-  const [userPhoto, setUserPhoto] = useState(null);
   const trRef = useRef(false);
 
   useEffect(() => { trRef.current = tr.active; }, [tr.active]);
@@ -97,19 +96,13 @@ export default function App() {
     }, 1100);
   }, []);
 
-  const handlePhoto = useCallback((file) => {
-    const reader = new FileReader();
-    reader.onload = (e) => setUserPhoto(e.target.result);
-    reader.readAsDataURL(file);
-  }, []);
-
   return (
     <div>
       <div id="progress" style={{ width: progress + '%' }}></div>
       <PageTransition active={tr.active} label={tr.label} color={tr.color} anim={tr.anim} />
       <Navbar navigateTo={navigateTo} />
-      <Home navigateTo={navigateTo} userPhoto={userPhoto} onPhotoUpload={handlePhoto} />
-      <About userPhoto={userPhoto} />
+      <Home navigateTo={navigateTo} />
+      <About />
       <Education />
       <Skills />
       <Projects />

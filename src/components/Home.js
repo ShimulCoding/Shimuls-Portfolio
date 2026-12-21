@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './Home.css';
 import useIntersectionObserver from '../hooks/useIntersectionObserver';
-import photo from '../assets/shimul-1.jpg';
+import photo from '../assets/shimul-profile.jpg';
 
 const phrases = [
   'BSc in Computer Science & Engineering',
@@ -11,15 +11,13 @@ const phrases = [
   'Research-Oriented Mind'
 ];
 
-export default function Home({ navigateTo, userPhoto, onPhotoUpload }) {
+export default function Home({ navigateTo }) {
   const [ref, vis] = useIntersectionObserver({ threshold: 0.2 });
   const [typed, setTyped] = useState('');
   const [cgpa, setCgpa] = useState(0);
   const [cf, setCf] = useState(0);
   const [credits, setCredits] = useState(0);
-  const fileRef = useRef(null);
   const on = vis ? 'on' : '';
-  const imgSrc = userPhoto || photo;
 
   // typing effect
   useEffect(() => {
@@ -140,11 +138,7 @@ export default function Home({ navigateTo, userPhoto, onPhotoUpload }) {
               <div className="cbr cbr-bl"></div>
               <div className="cbr cbr-br"></div>
               <div className="him-frame">
-                <img src={imgSrc} alt="Shimul Chowdhury" />
-                <div className="upload-ov" onClick={() => fileRef.current && fileRef.current.click()}>
-                  <span>📷</span><small>Upload Photo</small>
-                </div>
-                <input ref={fileRef} type="file" accept="image/*" className="file-inp" onChange={e => e.target.files[0] && onPhotoUpload(e.target.files[0])} />
+                <img src={photo} alt="Shimul Chowdhury" />
               </div>
               <div className="hfloat hf-t"><div className="fv">🏆 3.93</div><div className="fl">CGPA</div></div>
               <div className="hfloat hf-b"><div className="fv">⚡ 200+</div><div className="fl">Problems</div></div>

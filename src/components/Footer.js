@@ -31,7 +31,6 @@ export default function Footer() {
             <a href="mailto:shimulc17@gmail.com" className="ft-soc">📧</a>
             <a href="https://github.com/ShimulCoding" target="_blank" rel="noopener noreferrer" className="ft-soc">🐙</a>
             <a href="https://codeforces.com/profile/shimulc17" target="_blank" rel="noopener noreferrer" className="ft-soc">⚔️</a>
-            <a href="tel:+8801990019201" className="ft-soc">📱</a>
           </div>
         </div>
         <div className="ft-col">

@@ -6,7 +6,6 @@ const links = [
   { icon: '📧', label: 'Email', value: 'shimulc17@gmail.com', href: 'mailto:shimulc17@gmail.com' },
   { icon: '🐙', label: 'GitHub', value: 'github.com/ShimulCoding', href: 'https://github.com/ShimulCoding' },
   { icon: '⚔️', label: 'Codeforces', value: 'shimulc17', href: 'https://codeforces.com/profile/shimulc17' },
-  { icon: '📱', label: 'Phone', value: '+880 1990 019201', href: 'tel:+8801990019201' },
 ];
 
 export default function Contact() {

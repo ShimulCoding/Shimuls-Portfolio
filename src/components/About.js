@@ -3,10 +3,9 @@ import './About.css';
 import useIntersectionObserver from '../hooks/useIntersectionObserver';
 import photo from '../assets/shimul-2.jpg';
 
-export default function About({ userPhoto }) {
+export default function About() {
   const [ref, vis] = useIntersectionObserver({ threshold: 0.05 });
   const on = vis ? 'on' : '';
-  const img = userPhoto || photo;
   return (
     <section id="about" ref={ref}>
       <div className="mesh" style={{ width: 350, height: 350, background: '#f97316', top: '5%', right: '-3%' }}></div>
@@ -16,7 +15,7 @@ export default function About({ userPhoto }) {
         <div className={'rvb ' + on}><span className="stag about-stag">✦ About Me</span></div>
         <h2 className={'stitle about-stitle rvl d1 ste ' + on} data-ta="flip">Research-Driven Developer</h2>
         <div className="about-grid">
-          <div className={'rvz d2 ' + on}><div className="about-photo"><img src={img} alt="Shimul" /></div></div>
+          <div className={'rvz d2 ' + on}><div className="about-photo"><img src={photo} alt="Shimul" /></div></div>
           <div>
             <p className={'rvr d2 ' + on} style={{ color: '#92400e', marginBottom: 18 }}>CSE undergraduate at <strong style={{ color: '#431407' }}>Metropolitan University, Sylhet</strong> with <strong style={{ color: '#c2410c' }}>CGPA 3.93/4.00</strong>. <strong style={{ color: '#c2410c' }}>Vice Chancellor's Scholarship</strong> recipient.</p>
             <p className={'rvr d3 ' + on} style={{ color: '#92400e', marginBottom: 24 }}>Passionate about <strong style={{ color: '#431407' }}>AI, Machine Learning, and Data Analysis</strong>. Seeking Research opportunities.</p>
