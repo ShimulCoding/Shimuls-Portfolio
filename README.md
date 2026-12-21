@@ -31,9 +31,9 @@ npm start
 
 ## Deployment
 
-The site is deployed via GitHub Pages and auto-updates on every push to `main`.
+The site is hosted on Vercel.
 
-🔗 Live URL: https://shimulcoding.github.io/Shimuls-Portfolio/
+Live URL: https://shimuls-portfolio.vercel.app/
 
 ## License
 
