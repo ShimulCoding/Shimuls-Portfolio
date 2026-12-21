@@ -3,7 +3,7 @@ import './Education.css';
 import useIntersectionObserver from '../hooks/useIntersectionObserver';
 
 const data = [
-  { year: '2023 — PRESENT', icon: '🎓', degree: 'Bachelor of Science in Computer Science & Engineering', inst: 'Metropolitan University, Sylhet, Bangladesh', chips: [{ t: '📊 CGPA: 3.93 / 4.00', c: 'gpa' }, { t: '🏆 VC Scholarship 2025', c: 'award' }, { t: '📚 110 Credits Completed', c: 'info' }], prog: { l: 'Degree Progress', v: 73 } },
+  { year: '2023 — PRESENT', icon: '🎓', degree: 'Bachelor of Science in Computer Science & Engineering', inst: 'Metropolitan University, Sylhet, Bangladesh', chips: [{ t: '📊 CGPA: 3.93 / 4.00', c: 'gpa' }, { t: '🏆 VC Scholarship 2025', c: 'award' }, { t: '📚 139 of 150 Credits Completed', c: 'info' }], prog: { l: 'Degree Progress', v: 93 } },
   { year: '2019 — 2021', icon: '📜', degree: 'Higher Secondary Certificate (HSC)', inst: 'Shahid Syed Nazrul Islam College, Mymensingh', chips: [{ t: '📊 GPA: 5.00', c: 'gpa' }, { t: '🔬 Science Group', c: 'info' }, { t: '📝 1159 / 1300', c: 'rank' }], prog: { l: 'Score Rate', v: 89 } },
   { year: '2018', icon: '📖', degree: 'Secondary School Certificate (SSC)', inst: 'Atharabari M.C. High School, Mymensingh', chips: [{ t: '📊 GPA: 5.00', c: 'gpa' }, { t: '🔬 Science Group', c: 'info' }, { t: '📝 1146 / 1300', c: 'rank' }], prog: { l: 'Score Rate', v: 88 } },
   { year: '2016', icon: '🌟', degree: 'Junior School Certificate (JSC) — Dhaka Board', inst: 'Atharabari M.C. High School, Mymensingh', chips: [{ t: '📊 GPA: 5.00', c: 'gpa' }, { t: '🏅 Talentpool Scholarship', c: 'award' }, { t: '🥇 6th in Ishwarganj Upazilla', c: 'rank' }] },
