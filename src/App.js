@@ -1,115 +1,138 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
-import './App.css';
-import Navbar from './components/Navbar';
-import PageTransition from './components/PageTransition';
-import Home from './components/Home';
-import About from './components/About';
-import Education from './components/Education';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Slides from './components/Slides';
-import Activities from './components/Activities';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import useScrollProgress from './hooks/useScrollProgress';
+import React from 'react';
+import SignalDemo from './SignalDemo';
+import photo from './assets/shimul-profile.jpg';
+import { person, intro, teaching, research, projects, background } from './content';
+
+const Out = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+);
 
 export default function App() {
-  const progress = useScrollProgress();
-  const [tr, setTr] = useState({ active: false, label: '', color: '#7c3aed', anim: 'blades' });
-  const trRef = useRef(false);
-
-  useEffect(() => { trRef.current = tr.active; }, [tr.active]);
-
-  const navigateTo = useCallback((id, label, color, anim, ta) => {
-    if (trRef.current) return;
-    setTr({ active: true, label, color, anim });
-
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'auto' });
-    }, 380);
-
-    setTimeout(() => {
-      // sparkles
-      const box = document.getElementById('sparkle-' + id);
-      if (box) {
-        box.innerHTML = '';
-        const sec = document.getElementById(id);
-        if (sec) {
-          const r = sec.getBoundingClientRect();
-          const cx = r.width / 2, cy = r.height / 2;
-          for (let i = 0; i < 40; i++) {
-            const s = document.createElement('div');
-            s.className = 'spk';
-            const a = (Math.PI * 2 / 40) * i + Math.random() * 0.6;
-            const d = 120 + Math.random() * 280;
-            s.style.left = cx + 'px';
-            s.style.top = cy + 'px';
-            s.style.setProperty('--sx', Math.cos(a) * d + 'px');
-            s.style.setProperty('--sy', Math.sin(a) * d + 'px');
-            s.style.animationDelay = (Math.random() * 0.35) + 's';
-            s.style.background = [color, '#fff', '#fbbf24', '#f472b6', '#34d399', '#818cf8'][Math.floor(Math.random() * 6)];
-            s.style.width = (3 + Math.random() * 6) + 'px';
-            s.style.height = s.style.width;
-            box.appendChild(s);
-            requestAnimationFrame(() => s.classList.add('go'));
-          }
-          setTimeout(() => { box.innerHTML = ''; }, 1400);
-        }
-      }
-      // ring
-      const ring = document.getElementById('ring-' + id);
-      if (ring) {
-        ring.style.background = 'radial-gradient(circle,' + color + ',transparent 70%)';
-        ring.classList.remove('go');
-        void ring.offsetWidth;
-        ring.classList.add('go');
-        setTimeout(() => ring.classList.remove('go'), 1400);
-      }
-      // title anim
-      const taMap = { spread: 'a-spread', flip: 'a-flip', drop: 'a-drop', scale: 'a-scale', glitch: 'a-glitch', wave: 'a-wave', swing: 'a-swing', rise: 'a-rise' };
-      const titleEl = document.querySelector('#' + id + ' .ste');
-      if (titleEl) {
-        titleEl.classList.remove('ta', 'a-spread', 'a-flip', 'a-drop', 'a-scale', 'a-glitch', 'a-wave', 'a-swing', 'a-rise');
-        titleEl.style.opacity = '0';
-        void titleEl.offsetWidth;
-        titleEl.classList.add('ta', taMap[ta] || 'a-rise');
-      }
-      // skill bars reset
-      if (id === 'skills') {
-        document.querySelectorAll('#skills .sk-bf').forEach(b => {
-          b.style.width = '0';
-          setTimeout(() => { b.style.width = b.dataset.w + '%'; }, 100);
-        });
-      }
-      // edu progress reset
-      if (id === 'education') {
-        document.querySelectorAll('#education .edu-progress-fill').forEach(b => {
-          b.style.width = '0';
-          setTimeout(() => { b.style.width = b.dataset.pw + '%'; }, 200);
-        });
-      }
-    }, 520);
-
-    setTimeout(() => {
-      setTr({ active: false, label: '', color: '#7c3aed', anim: 'blades' });
-    }, 1100);
-  }, []);
-
   return (
-    <div>
-      <div id="progress" style={{ width: progress + '%' }}></div>
-      <PageTransition active={tr.active} label={tr.label} color={tr.color} anim={tr.anim} />
-      <Navbar navigateTo={navigateTo} />
-      <Home navigateTo={navigateTo} />
-      <About />
-      <Education />
-      <Skills />
-      <Projects />
-      <Slides />
-      <Activities />
-      <Contact />
-      <Footer />
-    </div>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="top wrap">
+        <a className="top-name" href="#main">{person.name}</a>
+        <nav aria-label="Sections">
+          <a href="#teaching">Teaching</a>
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#background">Background</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section className="hero">
+          <h1 className="wrap">
+            {intro.question.map((line) => <span key={line}>{line} </span>)}
+          </h1>
+          <SignalDemo />
+          <div className="wrap about">
+            <img src={photo} width="720" height="743" alt="Shimul Chowdhury" />
+            <div className="about-text">
+              {intro.about.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <dl className="facts">
+              {intro.facts.map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <div className="lanes">
+          <section id="teaching" className="lane lane-blue">
+            <h2>Teaching</h2>
+            <p className="lead">{teaching.approach}</p>
+            {teaching.experience.map((e) => (
+              <div className="job" key={e.title}>
+                <h3>{e.title}</h3>
+                <p className="when">{e.when}</p>
+                <p>{e.text}</p>
+              </div>
+            ))}
+            <h3>{teaching.coursesNote}</h3>
+            <ul className="courses">
+              {teaching.courses.map((c) => <li key={c}>{c}</li>)}
+            </ul>
+            <h3>{teaching.slidesNote}</h3>
+            <ul className="links">
+              {teaching.slides.map((s) => <li key={s.href}><Out href={s.href}>{s.label}</Out></li>)}
+            </ul>
+          </section>
+
+          <section id="research" className="lane lane-red">
+            <h2>Research</h2>
+            <p className="lead">{research.thesisTitle}</p>
+            <p className="when">{research.supervisor}</p>
+            <p>{research.why}</p>
+            <p>{research.plan}</p>
+            <div className="progress">
+              <div>
+                <h3>Done</h3>
+                <ul>{research.done.map((d) => <li key={d}>{d}</li>)}</ul>
+              </div>
+              <div>
+                <h3>Next</h3>
+                <ul>{research.next.map((d) => <li key={d}>{d}</li>)}</ul>
+              </div>
+            </div>
+            <div className="paper">
+              <h3>{research.paper.title}</h3>
+              <p className="when">{research.paper.authors}</p>
+              <p>{research.paper.finding}</p>
+              <p className="when">{research.paper.venue}</p>
+            </div>
+          </section>
+        </div>
+
+        <section id="projects" className="wrap projects">
+          <h2>Projects</h2>
+          {projects.map((p) => (
+            <article key={p.title}>
+              <div>
+                <h3>{p.title}</h3>
+                <p className="when">{p.team}</p>
+              </div>
+              <div>
+                <p>{p.what}</p>
+                <p className="part"><strong>My part.</strong> {p.part}</p>
+                <ul className="links">
+                  {p.links.map((l) => <li key={l.href}><Out href={l.href}>{l.label}</Out></li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section id="background" className="wrap background">
+          <h2>Background</h2>
+          {background.map((group) => (
+            <div className="group" key={group.heading}>
+              <h3>{group.heading}</h3>
+              <dl>
+                {group.rows.map(([when, title, text]) => (
+                  <div key={when + title}>
+                    <dt>{when}</dt>
+                    <dd><span>{title}</span>{text && <p>{text}</p>}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </section>
+      </main>
+
+      <footer id="contact">
+        <div className="wrap">
+          <h2>Write to me about teaching, research or a project.</h2>
+          <a className="mail" href={`mailto:${person.email}`}>{person.email}</a>
+          <ul className="links">
+            {person.links.map((l) => <li key={l.href}><Out href={l.href}>{l.label}</Out></li>)}
+          </ul>
+        </div>
+      </footer>
+    </>
   );
 }

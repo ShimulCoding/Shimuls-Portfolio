@@ -1,40 +1,20 @@
-# Shimul's Portfolio
+# Shimul Chowdhury's portfolio
 
-A personal portfolio website showcasing academic achievements, skills, projects, and contact information.
+My personal website: teaching, research, projects and background.
 
-## Features
-- Clean, responsive design
-- Smooth scroll animations
-- Fixed navigation bar
-- Mobile-friendly layout
+The opening section is a small working demo. Two made-up voice signals are mixed into two microphones and then separated in the browser with FastICA (`src/ica.js`). It is an illustration, not a result from my thesis.
 
-## Tech Stack
-- React
-- CSS
-- HTML
+## Edit the text
 
-## Getting Started
+All text is in `src/content.js`. Change it there and the page updates.
+
+## Run it
 
 ```bash
-# Clone the repo
-git clone https://github.com/ShimulCoding/Shimuls-Portfolio.git
-
-# Navigate to folder
-cd Shimuls-Portfolio
-
-# Install dependencies
 npm install
-
-# Run locally
 npm start
 ```
 
-## Deployment
+`npm test` checks that the separation works. `npm run build` makes the production version.
 
-The site is hosted on Vercel.
-
-Live URL: https://shimuls-portfolio.vercel.app/
-
-## License
-
-MU © 2026 Shimul
+Built with React and hosted on Vercel: https://shimuls-portfolio.vercel.app
