@@ -1,7 +1,13 @@
 import React from 'react';
 import SignalDemo from './SignalDemo';
+import AlponaDemo from './AlponaDemo';
+import PaymentDemo from './PaymentDemo';
+import CompilerDemo from './CompilerDemo';
+import Timeline from './Timeline';
 import photo from './assets/shimul-profile.jpg';
-import { person, intro, teaching, research, projects, background } from './content';
+import { person, intro, teaching, research, projects, timeline, skills } from './content';
+
+const demos = { alpona: AlponaDemo, payment: PaymentDemo, compiler: CompilerDemo };
 
 const Out = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
@@ -89,38 +95,35 @@ export default function App() {
 
         <section id="projects" className="wrap projects">
           <h2>Projects</h2>
-          {projects.map((p) => (
-            <article key={p.title}>
-              <div>
-                <h3>{p.title}</h3>
-                <p className="when">{p.team}</p>
-              </div>
-              <div>
-                <p>{p.what}</p>
-                <p className="part"><strong>My part.</strong> {p.part}</p>
-                <ul className="links">
-                  {p.links.map((l) => <li key={l.href}><Out href={l.href}>{l.label}</Out></li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
+          <p className="intro">Each one has a small piece you can try, about the part I worked on.</p>
+          {projects.map((p) => {
+            const Demo = demos[p.demo];
+            return (
+              <article key={p.title}>
+                <div className="project-text">
+                  <h3>{p.title}</h3>
+                  <p className="when">{p.team}</p>
+                  <p>{p.what}</p>
+                  <p><strong>My part.</strong> {p.part}</p>
+                  <ul className="links">
+                    {p.links.map((l) => <li key={l.href}><Out href={l.href}>{l.label}</Out></li>)}
+                  </ul>
+                </div>
+                <Demo />
+              </article>
+            );
+          })}
         </section>
 
         <section id="background" className="wrap background">
           <h2>Background</h2>
-          {background.map((group) => (
-            <div className="group" key={group.heading}>
-              <h3>{group.heading}</h3>
-              <dl>
-                {group.rows.map(([when, title, text]) => (
-                  <div key={when + title}>
-                    <dt>{when}</dt>
-                    <dd><span>{title}</span>{text && <p>{text}</p>}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
+          <Timeline groups={timeline} />
+          <div className="skills">
+            <h3>Skills</h3>
+            <dl>
+              {skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
         </section>
       </main>
 

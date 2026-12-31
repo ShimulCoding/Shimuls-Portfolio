@@ -85,6 +85,7 @@ export const research = {
 export const projects = [
   {
     title: 'Alpona Studio',
+    demo: 'alpona',
     team: 'Two-member project with Gobindo Debnath Dipro, 2026',
     what:
       'A drawing studio for alpona, the traditional Bengali floor art, where a few strokes repeat around a centre to form a full design. It has browser and desktop versions and 110 automated tests.',
@@ -97,6 +98,7 @@ export const projects = [
   },
   {
     title: 'MU CSE Financial Transparency Platform',
+    demo: 'payment',
     team: 'Two-member course project, 2026',
     what:
       'A web system designed to show students how event money is collected and spent, from registration and budgets to a reconciled public summary. Built with Next.js, Express and PostgreSQL.',
@@ -106,6 +108,7 @@ export const projects = [
   },
   {
     title: 'Mini Compiler',
+    demo: 'compiler',
     team: 'Four-member project, Team Chonnochara, 2026',
     what:
       'Translates programs in a small language into three-address code, an intermediate form used inside compilers, and reports errors with line numbers. Written in C11 with Flex and Bison.',
@@ -117,42 +120,60 @@ export const projects = [
   },
 ];
 
-export const background = [
+// Bars on the timeline are drawn in whole years.
+export const timeline = [
   {
-    heading: 'Education',
+    heading: 'Study',
+    ink: 'violet',
     rows: [
-      ['2023 to present', 'B.Sc. Engineering in Computer Science and Engineering', 'Metropolitan University, Sylhet. CGPA 3.93/4.00, with A+ in 38 of 40 CSE courses. Expected completion: 2027.'],
-      ['2021', 'Higher Secondary Certificate, Science', 'Shahid Syed Nazrul Islam College, Mymensingh. GPA 5.00/5.00.'],
-      ['2019', 'Secondary School Certificate, Science', 'Atharabari M. C. High School, Mymensingh. GPA 5.00/5.00.'],
+      { from: 2023, to: 2026, expected: 2027, when: '2023 to present', title: 'B.Sc. Engineering in Computer Science and Engineering', text: 'Metropolitan University, Sylhet. CGPA 3.93/4.00, with A+ in 38 of 40 CSE courses. Expected completion: 2027.' },
+      { from: 2021, when: '2021', title: 'Higher Secondary Certificate, Science', text: 'Shahid Syed Nazrul Islam College, Mymensingh. GPA 5.00/5.00.' },
+      { from: 2019, when: '2019', title: 'Secondary School Certificate, Science', text: 'Atharabari M. C. High School, Mymensingh. GPA 5.00/5.00.' },
     ],
   },
   {
     heading: 'Honours',
+    ink: 'violet',
     rows: [
-      ['2026', 'Vice Chancellor Scholarship for Academic Excellence', 'For the Summer 2025, Autumn 2025 and Spring 2026 trimesters.'],
-      ['2025', 'Vice Chancellor Scholarship for Academic Excellence', 'For the Summer 2024 and Spring 2025 trimesters.'],
-      ['2025', 'Winner, Selection Round, ICT Olympiad Bangladesh, Season 2', ''],
+      { from: 2026, when: '2026', title: 'Vice Chancellor Scholarship for Academic Excellence', text: 'For the Summer 2025, Autumn 2025 and Spring 2026 trimesters.' },
+      { from: 2025, when: '2025', title: 'Vice Chancellor Scholarship for Academic Excellence', text: 'For the Summer 2024 and Spring 2025 trimesters.' },
+      { from: 2025, when: '2025', title: 'ICT Olympiad Bangladesh, Season 2', text: 'Winner of the selection round.' },
+    ],
+  },
+  {
+    heading: 'Teaching',
+    ink: 'blue',
+    rows: [
+      { from: 2018, to: 2026, when: '2018 to present', title: 'Private tutor, Classes 6–10', text: 'Physics, Chemistry and Mathematics.' },
+      { from: 2023, to: 2025, when: '2023 to 2025', title: 'Peer tutor (informal)', text: 'Review sessions for classmates in core CSE courses.' },
+    ],
+  },
+  {
+    heading: 'Research',
+    ink: 'red',
+    rows: [
+      { from: 2026, expected: 2027, when: 'In progress, due February 2027', title: 'Undergraduate thesis on speech separation', text: 'Supervised by Ruhul Amin, Senior Lecturer.' },
+      { from: 2026, when: 'June 2026', title: 'Conference abstract, EFAST 2026', text: 'Electricity demand forecasting for Bangladesh.' },
     ],
   },
   {
     heading: 'Service',
+    ink: 'violet',
     rows: [
-      ['2026 to present', 'Commandant (Communication and Signal), MU Disaster Response Unit', 'Supervising a student survey of campus preparedness for earthquake, fire and flood.'],
-      ['2025', 'Deputy Commandant (Finance), MU Disaster Response Unit', 'Kept the unit’s accounts, including flood relief and winter clothing drives.'],
-      ['2025 to 2026', 'Assistant Treasurer, MU CSE Society', 'Financial records, event planning and budgets, including MU CSE Fest 2026.'],
-      ['2026 to present', 'Assistant, Centre for Strategy and Policy Innovation', 'Research support, data collection and stakeholder work, as assigned.'],
-      ['2026', 'Ambassador, International Computer Science Competition', 'Promoted the competition and guided students who asked for help with taking part.'],
+      { from: 2026, when: '2026 to present', title: 'Commandant (Communication and Signal), MU Disaster Response Unit', text: 'Supervising a student survey of campus preparedness for earthquake, fire and flood.' },
+      { from: 2025, when: '2025', title: 'Deputy Commandant (Finance), MU Disaster Response Unit', text: 'Kept the unit’s accounts, including flood relief and winter clothing drives.' },
+      { from: 2025, to: 2026, when: '2025 to 2026', title: 'Assistant Treasurer, MU CSE Society', text: 'Financial records, event planning and budgets, including MU CSE Fest 2026.' },
+      { from: 2026, when: '2026 to present', title: 'Assistant, Centre for Strategy and Policy Innovation', text: 'Research support, data collection and stakeholder work, as assigned.' },
+      { from: 2026, when: '2026', title: 'Ambassador, International Computer Science Competition', text: 'Promoted the competition and guided students who asked for help with taking part.' },
     ],
   },
-  {
-    heading: 'Skills',
-    rows: [
-      ['Programming', 'C, C++, Java, Python, SQL, TypeScript, JavaScript, PHP', ''],
-      ['Machine learning', 'scikit-learn, Pandas, NumPy', ''],
-      ['Signal processing', 'Independent component analysis (FastICA), STFT', ''],
-      ['Tools', 'Git, LaTeX, Linux, Flex and Bison, PostgreSQL, OpenGL', ''],
-      ['Certificate', 'CS50’s Introduction to Artificial Intelligence with Python, Harvard University, 2026', ''],
-      ['Languages', 'Bengali and English', ''],
-    ],
-  },
+];
+
+export const skills = [
+  ['Programming', 'C, C++, Java, Python, SQL, TypeScript, JavaScript, PHP'],
+  ['Machine learning', 'scikit-learn, Pandas, NumPy'],
+  ['Signal processing', 'Independent component analysis (FastICA), STFT'],
+  ['Tools', 'Git, LaTeX, Linux, Flex and Bison, PostgreSQL, OpenGL'],
+  ['Certificate', 'CS50’s Introduction to Artificial Intelligence with Python, Harvard University, 2026'],
+  ['Languages', 'Bengali and English'],
 ];
